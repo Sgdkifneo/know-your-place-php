@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Know Your Place Parking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 1. Landing -->
+  <section class="view landing" data-view="landing" hidden>
+    <p class="landing-brand">KNOW YOUR PLACE PARKING</p>
+    <div class="landing-center">
+      <h1 class="landing-title">KNOW YOUR PLACE PARKING</h1>
+      <nav class="landing-actions" aria-label="Choose how to continue">
+        <a class="outline-btn" href="#/login/user">USER</a>
+        <a class="outline-btn" href="#/login/admin">COMPANY ADMIN</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- 2. Log in / Sign up -->
+  <section class="view page" data-view="login" hidden>
+    <a class="corner corner-left" href="#/">BACK</a>
+    <h1 class="page-title" id="login-title">LOG IN</h1>
+    <form class="stack form" id="login-form" novalidate>
+      <label class="pill">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+        <input type="text" id="login-name" name="name" placeholder="NAME" autocomplete="username" required>
+      </label>
+      <label class="pill">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <input type="password" id="login-password" name="password" placeholder="PASSWORD" autocomplete="current-password" required>
+      </label>
+
+      <div class="admin-only" id="signup-admin-fields" hidden>
+        <label class="pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21V9l9-6 9 6v12z"/><path d="M9 21v-6h6v6"/></svg>
+          <input type="text" id="signup-establishment" placeholder="ESTABLISHMENT NAME" autocomplete="organization">
+        </label>
+        <label class="pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 14V10h3a2 2 0 0 1 0 4H7"/></svg>
+          <input type="number" id="signup-spaces" placeholder="TOTAL PARKING SPACES" min="0" max="1000000" inputmode="numeric">
+        </label>
+      </div>
+
+      <p class="message" id="login-message" role="alert" aria-live="polite"></p>
+      <div class="text-actions">
+        <button type="submit" class="text-btn" id="login-submit">LOG IN</button>
+        <button type="button" class="text-btn" id="login-toggle">SIGN UP</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- 3. Search establishment -->
+  <section class="view page" data-view="search" hidden>
+    <button type="button" class="corner corner-right js-logout">LOG OUT</button>
+    <div class="search-wrap">
+      <h1 class="page-title">KNOW YOUR PLACE PARKING</h1>
+      <form class="pill search-pill" id="search-form" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>
+        <input type="search" id="search-input" placeholder="SEARCH ESTABLISHMENT" aria-label="Search establishment" autocomplete="off">
+        <button type="button" class="icon-btn" id="mic-btn" aria-label="Search by voice" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg>
+        </button>
+      </form>
+      <ul class="results" id="search-results" aria-live="polite"></ul>
+      <p class="message" id="search-message"></p>
+    </div>
+  </section>
+
+  <!-- 4. Establishment: availability (user view) -->
+  <section class="view page" data-view="establishment" hidden>
+    <a class="corner corner-left" href="#/search">BACK</a>
+    <button type="button" class="corner corner-right js-logout">LOG OUT</button>
+    <h1 class="page-title small" id="est-name">&nbsp;</h1>
+    <div class="counts" aria-live="polite">
+      <div class="count">
+        <h2>PARKING AVAILABILITY</h2>
+        <p class="big" id="est-available">-</p>
+      </div>
+      <div class="count">
+        <h2>PARKING OCCUPIED</h2>
+        <p class="big" id="est-occupied">-</p>
+      </div>
+    </div>
+    <p class="message" id="est-message"></p>
+    <p class="updated" id="est-updated"></p>
+  </section>
+
+  <!-- 5. Company admin: update counts -->
+  <section class="view page" data-view="admin" hidden>
+    <p class="corner corner-left static">COMPANY ADMIN</p>
+    <button type="button" class="corner corner-right js-logout">LOG OUT</button>
+    <h1 class="page-title small" id="admin-name">&nbsp;</h1>
+    <div class="counts">
+      <div class="count">
+        <h2 id="avail-label">PARKING AVAILABILITY</h2>
+        <div class="stepper" role="group" aria-labelledby="avail-label">
+          <button type="button" class="step" data-field="available" data-delta="1" aria-label="Increase availability">+</button>
+          <output class="big" id="admin-available">-</output>
+          <button type="button" class="step" data-field="available" data-delta="-1" aria-label="Decrease availability">&minus;</button>
+        </div>
+      </div>
+      <div class="count">
+        <h2 id="occ-label">PARKING OCCUPIED</h2>
+        <div class="stepper" role="group" aria-labelledby="occ-label">
+          <button type="button" class="step" data-field="occupied" data-delta="1" aria-label="Increase occupied">+</button>
+          <output class="big" id="admin-occupied">-</output>
+          <button type="button" class="step" data-field="occupied" data-delta="-1" aria-label="Decrease occupied">&minus;</button>
+        </div>
+      </div>
+    </div>
+    <button type="button" class="text-btn save-btn" id="admin-save">SAVE UPDATE</button>
+    <p class="message" id="admin-message" role="status" aria-live="polite"></p>
+  </section>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

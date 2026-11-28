@@ -1,0 +1,229 @@
+/* Know Your Place Parking - styles */
+:root {
+  --cream: #faf1e8;
+  --ink: #000;
+  --line: #6a6461;
+  --yellow: #fdff3b;
+  --error: #a3261a;
+  --ok: #1f6b3a;
+  --serif: "Times New Roman", Times, serif;
+  --sans: "Helvetica Neue", Arial, sans-serif;
+  --display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --numbers: "Oswald", "Arial Narrow", Impact, sans-serif;
+  /* Background photo used on the landing page */
+  --bg-image: url("../assets/parking-bg.jpg");
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 1.05rem;
+}
+[hidden] { display: none !important; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid #1b57d6; outline-offset: 3px; }
+
+.view { min-height: 100vh; position: relative; }
+
+/* ---------- Landing ---------- */
+.landing {
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0.42)),
+    var(--bg-image) center / cover no-repeat;
+  color: var(--yellow);
+  display: grid;
+  place-items: center;
+  padding: 5rem 1.25rem 3rem;
+}
+.landing-brand {
+  position: absolute;
+  top: 1.4rem;
+  left: 1.6rem;
+  margin: 0;
+  font-family: var(--display);
+  font-style: italic;
+  letter-spacing: 0.12em;
+  font-size: clamp(0.85rem, 2vw, 1.15rem);
+}
+.landing-center { display: grid; justify-items: center; gap: 2.5rem; }
+.landing-title {
+  margin: 0;
+  max-width: 10ch;
+  text-align: center;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(3.2rem, 11vw, 7.5rem);
+  line-height: 0.98;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+}
+.landing-actions { display: grid; gap: 0.75rem; width: min(17rem, 100%); }
+.outline-btn {
+  display: block;
+  padding: 0.7rem 1rem;
+  border: 1px solid var(--yellow);
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--yellow);
+  font-family: var(--sans);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.15s, color 0.15s;
+}
+.outline-btn:hover, .outline-btn:focus-visible { background: var(--yellow); color: #111; }
+
+/* ---------- Shared page layout ---------- */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 4.5rem 1.25rem 3rem;
+}
+.page-title {
+  margin: 0 0 2rem;
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+.page-title.small { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 3rem; }
+
+.corner {
+  position: absolute;
+  top: 1.2rem;
+  margin: 0;
+  padding: 0.2rem 0.1rem;
+  border: 0;
+  background: none;
+  font-family: var(--serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+}
+.corner-left { left: 1.6rem; }
+.corner-right { right: 1.6rem; }
+.corner:not(.static):hover { text-decoration: underline; }
+
+/* ---------- Pill inputs ---------- */
+.stack { width: min(36rem, 100%); }
+.form { display: grid; gap: 1rem; justify-items: stretch; }
+.admin-only { display: grid; gap: 1rem; }
+.pill {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.85rem 1.25rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+}
+.pill:focus-within { outline: 3px solid #1b57d6; outline-offset: 3px; }
+.pill input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+}
+.pill input::placeholder { color: var(--ink); opacity: 1; }
+.pill svg, .icon-btn svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex: none;
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icon-btn { border: 0; background: none; padding: 0.1rem; display: grid; place-items: center; }
+.icon-btn.listening svg { stroke: var(--error); }
+
+.text-actions { display: grid; justify-items: center; gap: 0.35rem; margin-top: 0.75rem; }
+.text-btn {
+  border: 0;
+  background: none;
+  padding: 0.3rem 0.8rem;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+.text-btn:hover { text-decoration: underline; }
+.text-btn:disabled { opacity: 0.5; cursor: wait; }
+
+.message { min-height: 1.4em; margin: 0; text-align: center; font-size: 0.98rem; }
+.message.error { color: var(--error); }
+.message.ok { color: var(--ok); }
+
+/* ---------- Search ---------- */
+.search-wrap { width: min(36rem, 100%); margin-top: 22vh; }
+.search-pill { padding: 0.8rem 1.25rem; }
+.search-pill input::-webkit-search-cancel-button { display: none; }
+.results { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: 0.5rem; }
+.results a {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1.25rem;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  text-decoration: none;
+}
+.results a:hover, .results a:focus-visible { background: rgba(0, 0, 0, 0.06); }
+.results .open { font-family: var(--sans); font-weight: 700; white-space: nowrap; }
+
+/* ---------- Counts (availability + admin) ---------- */
+.counts { display: grid; gap: 3.5rem; justify-items: center; }
+.count { text-align: center; }
+.count h2 {
+  margin: 0;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+}
+.big {
+  margin: 0;
+  font-family: var(--numbers);
+  font-weight: 700;
+  font-size: clamp(5rem, 16vw, 9rem);
+  line-height: 1.05;
+}
+.stepper { display: flex; align-items: center; justify-content: center; gap: clamp(0.8rem, 4vw, 2.5rem); }
+.stepper .big { min-width: 2.2ch; text-align: center; }
+.step {
+  width: 3.4rem;
+  height: 3.4rem;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  font-family: var(--sans);
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1;
+}
+.step:hover { background: rgba(0, 0, 0, 0.08); }
+.step:active { transform: scale(0.94); }
+.save-btn { margin-top: 2.5rem; font-size: 1.25rem; border: 2px solid var(--line); border-radius: 999px; padding: 0.7rem 2.2rem; }
+.updated { margin: 0.5rem 0 0; font-size: 0.9rem; opacity: 0.75; }
+
+@media (max-width: 520px) {
+  .page { padding-top: 4rem; }
+  .landing-brand { left: 1rem; }
+  .corner-left { left: 1rem; }
+  .corner-right { right: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
